@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import RingkasanTugas from "./components/RingkasanTugas";
+import FormTugas from "./components/FormTugas";
 import DaftarTugas from "./components/DaftarTugas";
 import "./App.css";
 
@@ -14,7 +15,11 @@ const dataAwal = [
 ];
 
 function App() {
-  const [daftarTugas] = useState(dataAwal);
+  const [daftarTugas, setDaftarTugas] = useState(dataAwal);
+
+  function tambahTugas(tugasBaru) {
+    setDaftarTugas([...daftarTugas, { id: Date.now(), ...tugasBaru }]);
+  }
 
   const jumlahMataKuliah = new Set(daftarTugas.map((tugas) => tugas.mataKuliah))
     .size;
@@ -29,6 +34,7 @@ function App() {
         jumlah={daftarTugas.length}
         jumlahMataKuliah={jumlahMataKuliah}
       />
+      <FormTugas onTambah={tambahTugas} />
       <DaftarTugas daftarTugas={daftarTugas} />
     </div>
   );
